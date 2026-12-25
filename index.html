@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suvankar M. | Embedded IoT Engineer & Robotics Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080b10;
+      --bg-card: rgba(17, 24, 39, 0.72);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hover: rgba(16, 185, 129, 0.45);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #06b6d4;
+      --radius: 14px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.07), transparent 35%),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(8, 11, 16, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 12px var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; font-size: 0.92rem; color: var(--text-muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 22px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      transition: all 0.2s ease; cursor: pointer; border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04130f; box-shadow: 0 6px 24px rgba(16, 185, 129, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(16, 185, 129, 0.35); }
+    .btn-secondary { background: rgba(30, 41, 59, 0.6); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); background: rgba(16, 185, 129, 0.08); }
+
+    .hero { padding: 88px 0 72px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+      border-radius: 999px; background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3); color: #6ee7b7;
+      font-size: 0.82rem; font-weight: 500; margin-bottom: 22px;
+    }
+    .badge .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2); }
+    .hero h1 { font-size: clamp(2.1rem, 4.8vw, 3.6rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; max-width: 900px; margin-bottom: 20px; }
+    .gradient-text { background: linear-gradient(135deg, #34d399, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 1.08rem; color: var(--text-muted); max-width: 740px; margin-bottom: 32px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 48px; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; backdrop-filter: blur(8px); }
+    .stat-value { font-size: 1.45rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .stat-label { font-size: 0.85rem; color: var(--text-muted); }
+
+    section { padding: 72px 0; }
+    .section-header { margin-bottom: 40px; }
+    .section-tag { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px; display: block; }
+    .section-title { font-size: clamp(1.65rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .section-subtitle { color: var(--text-muted); max-width: 700px; font-size: 0.98rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; transition: all 0.25s ease; }
+    .card:hover { border-color: var(--border-hover); transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .card-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.25);
+      display: flex; align-items: center; justify-content: center; color: #34d399;
+      margin-bottom: 16px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.9rem;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; font-weight: 700; }
+    .card p { font-size: 0.92rem; color: var(--text-muted); }
+
+    .highlight-list { list-style: none; display: grid; gap: 12px; }
+    .highlight-list li {
+      background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--accent-2);
+      border-radius: 10px; padding: 14px 18px; font-size: 0.94rem; color: var(--text);
+    }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .filter-btn {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text-muted); font-size: 0.85rem; font-weight: 500;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .filter-btn:hover, .filter-btn.active { background: rgba(16, 185, 129, 0.15); border-color: var(--accent); color: #6ee7b7; }
+    .project-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .project-tag {
+      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+      padding: 4px 10px; border-radius: 6px; background: rgba(6, 182, 212, 0.12);
+      color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.25); width: fit-content;
+    }
+    .project-meta { font-size: 0.78rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; border-top: 1px solid var(--border); padding-top: 12px; }
+
+    .timeline { display: grid; gap: 18px; }
+    .timeline-item { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 22px 24px; }
+    .timeline-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .timeline-role { font-weight: 700; font-size: 1.05rem; }
+    .timeline-date { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #6ee7b7; }
+    .timeline-company { font-size: 0.92rem; color: #67e8f9; margin-bottom: 8px; font-weight: 500; }
+    .timeline-item p { font-size: 0.92rem; color: var(--text-muted); }
+
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-pill { padding: 8px 15px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border); font-size: 0.86rem; font-family: 'JetBrains Mono', monospace; color: var(--text); }
+    .skill-pill.highlight { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; background: rgba(16, 185, 129, 0.08); }
+
+    .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .step-num { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); font-weight: 700; margin-bottom: 8px; display: block; }
+
+    .contact-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 20px; padding: 44px 32px; text-align: center;
+    }
+    .contact-box h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 12px; }
+    .contact-box p { color: var(--text-muted); max-width: 600px; margin: 0 auto 28px; }
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; font-size: 0.86rem; color: var(--text-muted); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero { padding: 56px 0 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">
+          <span class="logo-dot"></span>
+          <span>Suvankar M.</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#services">What I Do</a></li>
+          <li><a href="#selected">Selected Work</a></li>
+          <li><a href="#projects">Portfolio</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#process">How I Work</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.85rem;">Hire Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="badge">
+        <span class="pulse"></span>
+        <span>Available Full-Time (30+ hrs/week) &bull; $35.00/hr &bull; Solution Oriented</span>
+      </div>
+      <h1>
+        Embedded IoT Engineer<br />
+        <span class="gradient-text">ESP32, STM32, LoRa, 4G, PCB &amp; Robotics</span>
+      </h1>
+      <p>
+        Need a device that works in the field, not just on the bench? I build embedded IoT products end to end:
+        firmware, wireless link, PCB, and the dashboard or app on top. Since 2019 I've built electronics that run 24/7
+        in factories, pump houses, power distribution and workshops. I'm co-founder and CTO of an automation products
+        company, I've been Technical Project Manager on industrial digital-twin projects, and I built IoT health monitoring
+        for distribution transformers. That shapes how I engineer: watchdogs, state that survives power cuts, secure
+        communication, and remote visibility from day one.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Portfolio (14 Projects)</a>
+        <a href="mailto:hardwireunicorn@gmail.com" class="btn btn-secondary">Email Me</a>
+        <a href="https://www.linkedin.com/in/suvankar-mandal-377b90193/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">Since 2019</div>
+          <div class="stat-label">Field-Ready Electronics</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">14</div>
+          <div class="stat-label">Published Portfolio Projects</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">CTO</div>
+          <div class="stat-label">Co-Founder, Smacktech Solutions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">End-to-End</div>
+          <div class="stat-label">Firmware &bull; PCB &bull; Cloud &bull; HMI</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What I Do</span>
+        <h2 class="section-title">End-to-End Embedded IoT &amp; Automation</h2>
+        <p class="section-subtitle">
+          Watchdogs, state that survives power cuts, secure communication, and remote visibility from day one.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">FW</div>
+          <h3>Firmware</h3>
+          <p>Firmware for ESP32 / ESP32-S3, STM32, AVR and Raspberry Pi in embedded C/C++ and Python: drivers, real-time control, low-power modes, watchdogs, OTA.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">RF</div>
+          <h3>Connectivity</h3>
+          <p>Wi-Fi, Bluetooth, LoRa (SX127x, Ebyte E32), 4G/GSM modems over AT commands, MQTT with SSL/TLS, REST, Firebase, AWS.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">IND</div>
+          <h3>Industrial Interfaces</h3>
+          <p>Modbus, CAN, UART/SPI/I2C, PLC integration, energy and power-quality metering.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">HMI</div>
+          <h3>HMI</h3>
+          <p>DWIN DGUS touchscreens, web dashboards, Android app integration.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">PCB</div>
+          <h3>Electronics</h3>
+          <p>Circuit design, PCB design in Altium, BOMs, bring-up and lab debugging with scope and logic analyzer.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">BOT</div>
+          <h3>Robotics &amp; Vision</h3>
+          <p>AGVs, remote-controlled vehicles, PID motor control, OpenCV/YOLO on Raspberry Pi and Jetson Nano.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="selected">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Selected Work</span>
+        <h2 class="section-title">Key Engineering Highlights</h2>
+      </div>
+      <ul class="highlight-list grid-2">
+        <li>Distribution transformer health monitor: coil/oil temperature, per-phase V/I, harmonics, active/reactive power; MQTT over SSL to AWS</li>
+        <li>Industrial forklift converted to internet-controlled operation, plus an AGV and a remote rover</li>
+        <li>PLC-based industrial digital twin for real-time monitoring and optimisation</li>
+        <li>LoRa wireless water-level controller product line on its own SMD PCB</li>
+        <li>4G water-level telemetry: hydrostatic sensor to MQTT over a cellular modem, no Wi-Fi needed</li>
+        <li>Factory pump-house automation: pumps and valves, duty alternation, power-cut-safe state</li>
+        <li>ESP32 smart pump: REST API, Wi-Fi setup portal, Firebase remote control, dry-run protection, Android app</li>
+        <li>DWIN touchscreen controllers with live energy metering</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Portfolio</span>
+        <h2 class="section-title">Published Work (14 Projects)</h2>
+        <p class="section-subtitle">
+          Complete published portfolio across embedded systems, IoT telemetry, industrial automation, robotics, and interactive simulations.
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All (14)</button>
+        <button class="filter-btn" data-filter="iot">IoT &amp; Telemetry</button>
+        <button class="filter-btn" data-filter="industrial">Industrial &amp; PLC</button>
+        <button class="filter-btn" data-filter="robotics">Robotics &amp; Vision</button>
+        <button class="filter-btn" data-filter="hmi">HMI &amp; Simulation</button>
+      </div>
+
+      <div class="grid-3" id="projectsGrid">
+        <div class="card project-card" data-category="industrial">
+          <div>
+            <span class="project-tag">Industrial &amp; PLC</span>
+            <h3 style="margin-top:12px;">Fully Automatic Pump &amp; Valve Control System for a Factory Pump House</h3>
+            <p>Factory pump-house automation: pumps and valves, duty alternation, and power-cut-safe state.</p>
+          </div>
+          <div class="project-meta">Industrial &bull; Pump House</div>
+        </div>
+
+        <div class="card project-card" data-category="hmi">
+          <div>
+            <span class="project-tag">HMI &amp; Simulation</span>
+            <h3 style="margin-top:12px;">Interactive Bicycle Driving Simulator</h3>
+            <p>Interactive driving simulator combining real-world input with real-time visual simulation.</p>
+          </div>
+          <div class="project-meta">Simulator &bull; Interactive</div>
+        </div>
+
+        <div class="card project-card" data-category="hmi">
+          <div>
+            <span class="project-tag">HMI &amp; Simulation</span>
+            <h3 style="margin-top:12px;">Water Level Indicator with DWIN HMI and ToF Sensor</h3>
+            <p>Dual-tank monitoring with ToF sensor, ESP32, DWIN touchscreen HMI, and smart alarm system.</p>
+          </div>
+          <div class="project-meta">ESP32 &bull; DWIN HMI &bull; ToF</div>
+        </div>
+
+        <div class="card project-card" data-category="hmi">
+          <div>
+            <span class="project-tag">HMI &amp; Simulation</span>
+            <h3 style="margin-top:12px;">Interactive Real-Time Water Simulation</h3>
+            <p>Real-time interactive water simulation built with WebGL, JavaScript, and GLSL shaders.</p>
+          </div>
+          <div class="project-meta">WebGL &bull; JS &bull; GLSL</div>
+        </div>
+
+        <div class="card project-card" data-category="iot">
+          <div>
+            <span class="project-tag">IoT &amp; Telemetry</span>
+            <h3 style="margin-top:12px;">OAuth 2.0 Token-Based Communication over a GSM Module</h3>
+            <p>Secure token-based REST communication directly over a GSM cellular modem using AT commands.</p>
+          </div>
+          <div class="project-meta">GSM &bull; OAuth 2.0 &bull; AT</div>
+        </div>
+
+        <div class="card project-card" data-category="iot">
+          <div>
+            <span class="project-tag">IoT &amp; Telemetry</span>
+            <h3 style="margin-top:12px;">LoRa-Based IoT Automation System</h3>
+            <p>Short- &amp; long-range LoRa wireless automation system on a custom SMD PCB.</p>
+          </div>
+          <div class="project-meta">LoRa &bull; SMD PCB &bull; Automation</div>
+        </div>
+
+        <div class="card project-card" data-category="iot">
+          <div>
+            <span class="project-tag">IoT &amp; Telemetry</span>
+            <h3 style="margin-top:12px;">Distribution Transformer Health Monitoring System</h3>
+            <p>Coil/oil temperature, per-phase V/I, harmonics, active/reactive power; MQTT over SSL to AWS.</p>
+          </div>
+          <div class="project-meta">MQTT SSL &bull; AWS &bull; Telemetry</div>
+        </div>
+
+        <div class="card project-card" data-category="robotics">
+          <div>
+            <span class="project-tag">Robotics &amp; Vision</span>
+            <h3 style="margin-top:12px;">Automated Guided Vehicle (AGV)</h3>
+            <p>Autonomous vehicle prototype built for industrial material movement and automation.</p>
+          </div>
+          <div class="project-meta">AGV &bull; PID &bull; Robotics</div>
+        </div>
+
+        <div class="card project-card" data-category="robotics">
+          <div>
+            <span class="project-tag">Robotics &amp; Vision</span>
+            <h3 style="margin-top:12px;">Military Rover Remote Control over MQTT</h3>
+            <p>Remote rover controlled over MQTT using Raspberry Pi and SIM7600 4G modem.</p>
+          </div>
+          <div class="project-meta">Raspberry Pi &bull; SIM7600 4G</div>
+        </div>
+
+        <div class="card project-card" data-category="robotics">
+          <div>
+            <span class="project-tag">Robotics &amp; Vision</span>
+            <h3 style="margin-top:12px;">Automated Battery Identification with OCR and Image Processing</h3>
+            <p>Automated OCR and image processing system for industrial battery identification.</p>
+          </div>
+          <div class="project-meta">OCR &bull; Image Processing</div>
+        </div>
+
+        <div class="card project-card" data-category="industrial">
+          <div>
+            <span class="project-tag">Industrial &amp; PLC</span>
+            <h3 style="margin-top:12px;">Industrial Conveyor Pb Block Detection with MQTT IoT Integration</h3>
+            <p>Conveyor sensor detection system integrated with real-time MQTT IoT alerts.</p>
+          </div>
+          <div class="project-meta">MQTT &bull; Industrial IoT</div>
+        </div>
+
+        <div class="card project-card" data-category="robotics">
+          <div>
+            <span class="project-tag">Robotics &amp; Vision</span>
+            <h3 style="margin-top:12px;">Object Detection and Recognition with Computer Vision</h3>
+            <p>Real-time object detection and recognition using computer vision.</p>
+          </div>
+          <div class="project-meta">Computer Vision &bull; AI</div>
+        </div>
+
+        <div class="card project-card" data-category="robotics">
+          <div>
+            <span class="project-tag">Robotics &amp; Vision</span>
+            <h3 style="margin-top:12px;">Industrial Forklift Automation: Remote Control over the Internet</h3>
+            <p>Industrial forklift converted to internet-controlled remote operation.</p>
+          </div>
+          <div class="project-meta">Forklift &bull; Remote Control</div>
+        </div>
+
+        <div class="card project-card" data-category="industrial">
+          <div>
+            <span class="project-tag">Industrial &amp; PLC</span>
+            <h3 style="margin-top:12px;">Industrial Digital Twin for Real-Time Monitoring</h3>
+            <p>PLC-based industrial digital twin for real-time monitoring and optimisation.</p>
+          </div>
+          <div class="project-meta">PLC &bull; Digital Twin</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Work History &amp; Background</span>
+        <h2 class="section-title">Experience, Education &amp; Skills</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-top">
+            <div class="timeline-role">Embedded Engineer for Voice-Controlled Hardware Retrofit &mdash; PCB Design + Firmware (Raspberry Pi)</div>
+            <div class="timeline-date">Jul 26, 2026 &ndash; Present &bull; In Progress</div>
+          </div>
+          <div class="timeline-company">Fixed Price: $100.00 &bull; Raspberry Pi Firmware &bull; Microcontrollers &amp; Hardware</div>
+          <p>Active freelance engagement delivering PCB design and Raspberry Pi firmware for a voice-controlled hardware retrofit.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-top">
+            <div class="timeline-role">Co-Founder, Director &amp; CTO</div>
+            <div class="timeline-date">Leadership</div>
+          </div>
+          <div class="timeline-company">Smacktech Solutions Pvt Ltd</div>
+          <p>Co-founded and lead technology development for industrial and domestic automation products, managing end-to-end R&amp;D, system architecture, hardware design, and embedded development.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-top">
+            <div class="timeline-role">Technical Project Manager</div>
+            <div class="timeline-date">July 2024 &ndash; Present</div>
+          </div>
+          <div class="timeline-company">IAVERSE</div>
+          <p>Worked on developing a PLC-based Digital Twin system for Exide Industries to enable real-time monitoring, analysis, and optimisation.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-top">
+            <div class="timeline-role">Embedded Developer &amp; IoT Engineer</div>
+            <div class="timeline-date">October 2023 &ndash; June 2024</div>
+          </div>
+          <div class="timeline-company">KSG Pvt Ltd</div>
+          <p>Designed and developed an IoT-based Distribution Transformer Health Monitoring System for real-time monitoring and predictive maintenance.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-top">
+            <div class="timeline-role">Embedded Developer, Project Architect &amp; AGV Engineer</div>
+            <div class="timeline-date">April 2023 &ndash; November 2023</div>
+          </div>
+          <div class="timeline-company">Videolytical Systems / Solutions Pvt. Ltd.</div>
+          <p>Designed and developed forklift automation (remote-controlled industrial vehicle) and an Automated Guided Vehicle (AGV) robot prototype.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-top">
+            <div class="timeline-role">Bachelor of Technology (BTech), Electronic Engineering</div>
+            <div class="timeline-date">2016 &ndash; 2020</div>
+          </div>
+          <div class="timeline-company">Hooghly Engineering &amp; Technology College</div>
+          <p>Led the college robotics team, earning awards across robotics, circuit design, and electronics competitions. Certified in Forklift Automation and AGV Robot Development (Videolytical Systems Pvt. Ltd., April 2023).</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 40px;">
+        <h3 style="margin-bottom: 16px; font-size: 1.15rem;">Skills &amp; Working Style</h3>
+        <div class="skills-wrap">
+          <span class="skill-pill">Embedded System</span>
+          <span class="skill-pill">Electronics</span>
+          <span class="skill-pill">Microcontroller Programming</span>
+          <span class="skill-pill">MQTT</span>
+          <span class="skill-pill">Raspberry Pi</span>
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">Embedded Operating System</span>
+          <span class="skill-pill">Circuit Design</span>
+          <span class="skill-pill">Internet of Things</span>
+          <span class="skill-pill">Firmware Programming</span>
+          <span class="skill-pill">Robotics</span>
+          <span class="skill-pill">Embedded C</span>
+          <span class="skill-pill">C++</span>
+          <span class="skill-pill">Circuit Diagram</span>
+          <span class="skill-pill">PCB Design</span>
+          <span class="skill-pill highlight">Working Style: Solution Oriented</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">How I Work</span>
+        <h2 class="section-title">Bring-Up to Field Deployment</h2>
+      </div>
+
+      <div class="process-grid">
+        <div class="card">
+          <span class="step-num">01</span>
+          <h3>Short Call or Chat</h3>
+          <p>Agree on requirements and how we'll test "done".</p>
+        </div>
+        <div class="card">
+          <span class="step-num">02</span>
+          <h3>Milestones</h3>
+          <p>Each milestone comes with a working demo (video + code).</p>
+        </div>
+        <div class="card">
+          <span class="step-num">03</span>
+          <h3>Clean Git Repo</h3>
+          <p>Clean, commented code in your Git repo, with build and flash instructions.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">04</span>
+          <h3>Support After Delivery</h3>
+          <p>Bring-up, field bugs and "works on the bench, fails on site" problems are welcome too.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <span class="section-tag">Contact</span>
+        <h2>Send me your board, schematic or idea</h2>
+        <p>Available full time (30+ hrs/week). I'll reply with a plan and an estimate.</p>
+        <div class="contact-links">
+          <a href="mailto:hardwireunicorn@gmail.com" class="btn btn-primary">Email: hardwireunicorn@gmail.com</a>
+          <a href="https://www.linkedin.com/in/suvankar-mandal-377b90193/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+          <a href="https://www.smacktechsolutions.com/" target="_blank" rel="noopener" class="btn btn-secondary">Smacktech Solutions</a>
+          <a href="https://github.com/hardwireunicorn-cyber" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Suvankar M. &bull; Embedded IoT Engineer &bull; Co-Founder &amp; CTO, Smacktech Solutions Pvt Ltd</p>
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        projectCards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
