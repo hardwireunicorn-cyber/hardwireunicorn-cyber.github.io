@@ -156,8 +156,9 @@
     .upwork-pill {
       display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 999px;
       background: var(--accent); color: #ffffff; font-size: 0.95rem; font-weight: 700;
-      box-shadow: 0 6px 22px rgba(20, 168, 0, 0.35);
+      box-shadow: 0 6px 22px rgba(20, 168, 0, 0.35); transition: all 0.2s ease;
     }
+    .upwork-pill:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(20, 168, 0, 0.45); }
 
     footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; font-size: 0.84rem; color: var(--text-muted); }
 
@@ -183,7 +184,7 @@
           <li><a href="#experience">Experience</a></li>
           <li><a href="#process">How I Work</a></li>
         </ul>
-        <a href="#contact" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.85rem;">Hire on Upwork</a>
+        <a href="https://www.upwork.com/freelancers/~01dd8bf420bf145d5c?mp_source=share" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.85rem;">Hire on Upwork</a>
       </nav>
     </div>
   </header>
@@ -208,7 +209,7 @@
       </p>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">View Portfolio (14 Projects)</a>
-        <a href="#services" class="btn btn-secondary">What I Do</a>
+        <a href="#experience" class="btn btn-secondary">Company &amp; Work History</a>
       </div>
 
       <div class="stats-grid">
@@ -222,7 +223,7 @@
         </div>
         <div class="stat-card">
           <div class="stat-value">CTO</div>
-          <div class="stat-label">Co-Founder, Automation Products</div>
+          <div class="stat-label">Co-Founder, Smacktech Solutions</div>
         </div>
         <div class="stat-card">
           <div class="stat-value">End-to-End</div>
@@ -448,7 +449,7 @@
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Work History &amp; Background</span>
-        <h2 class="section-title">Experience, Education &amp; Skills</h2>
+        <h2 class="section-title">Experience, Companies &amp; Education</h2>
       </div>
 
       <div class="timeline">
@@ -458,7 +459,7 @@
             <div class="timeline-date">Jul 26, 2026 &ndash; Present &bull; In Progress</div>
           </div>
           <div class="timeline-company">Fixed Price: $100.00 &bull; Raspberry Pi Firmware &bull; Microcontrollers &amp; Hardware</div>
-          <p>Active freelance engagement delivering PCB design and Raspberry Pi firmware for a voice-controlled hardware retrofit.</p>
+          <p>Active freelance engagement delivering end-to-end PCB design and Raspberry Pi firmware for a voice-controlled hardware retrofit.</p>
         </div>
 
         <div class="timeline-item">
@@ -466,8 +467,8 @@
             <div class="timeline-role">Co-Founder, Director &amp; CTO</div>
             <div class="timeline-date">Leadership</div>
           </div>
-          <div class="timeline-company">Automation Products Company</div>
-          <p>Co-founded and lead technology development for industrial and domestic automation products, managing end-to-end R&amp;D, system architecture, hardware design, and embedded development.</p>
+          <div class="timeline-company">Smacktech Solutions Pvt Ltd</div>
+          <p>Co-founded and lead technology development for industrial and domestic automation products. Manage complete product lifecycle: system architecture, hardware design, embedded development, R&amp;D, and custom automation solutions.</p>
         </div>
 
         <div class="timeline-item">
@@ -475,8 +476,8 @@
             <div class="timeline-role">Technical Project Manager</div>
             <div class="timeline-date">July 2024 &ndash; Present</div>
           </div>
-          <div class="timeline-company">Industrial Digital Twin Projects</div>
-          <p>Worked on developing a PLC-based Digital Twin system for real-time industrial monitoring, analysis, and optimisation.</p>
+          <div class="timeline-company">IAVERSE</div>
+          <p>Worked on developing a PLC-based Digital Twin system for Exide Industries to enable real-time monitoring, analysis, and optimisation.</p>
         </div>
 
         <div class="timeline-item">
@@ -484,7 +485,7 @@
             <div class="timeline-role">Embedded Developer &amp; IoT Engineer</div>
             <div class="timeline-date">October 2023 &ndash; June 2024</div>
           </div>
-          <div class="timeline-company">Power Distribution IoT Systems</div>
+          <div class="timeline-company">KSG Pvt Ltd</div>
           <p>Designed and developed an IoT-based Distribution Transformer Health Monitoring System for real-time monitoring and predictive maintenance.</p>
         </div>
 
@@ -493,8 +494,8 @@
             <div class="timeline-role">Embedded Developer, Project Architect &amp; AGV Engineer</div>
             <div class="timeline-date">April 2023 &ndash; November 2023</div>
           </div>
-          <div class="timeline-company">Industrial Automation &amp; Robotics</div>
-          <p>Designed and developed forklift automation (remote-controlled industrial vehicle) and an Automated Guided Vehicle (AGV) robot prototype.</p>
+          <div class="timeline-company">Videolytical Systems / Solutions Pvt. Ltd.</div>
+          <p>Designed and developed a remotely operated industrial automation system to convert a conventional forklift into a remotely controlled vehicle, plus Automated Guided Vehicle (AGV) robot development.</p>
         </div>
 
         <div class="timeline-item">
@@ -503,7 +504,7 @@
             <div class="timeline-date">2016 &ndash; 2020</div>
           </div>
           <div class="timeline-company">Hooghly Engineering &amp; Technology College</div>
-          <p>Led the college robotics team, earning awards across robotics, circuit design, and electronics competitions.</p>
+          <p>Led the college robotics team, earning awards across robotics, circuit design, and electronics competitions. Certified in Forklift Automation and AGV Robot Development (Videolytical Systems Pvt. Ltd., April 2023).</p>
         </div>
       </div>
 
@@ -569,10 +570,10 @@
         <span class="section-tag">Ready to Start?</span>
         <h2>Send me your board, schematic or idea</h2>
         <p>Available full time (30+ hrs/week). I'll reply with a plan and an estimate.</p>
-        <div class="upwork-pill">
+        <a href="https://www.upwork.com/freelancers/~01dd8bf420bf145d5c?mp_source=share" target="_blank" rel="noopener noreferrer" class="upwork-pill">
           <span class="up-mark" style="background:#ffffff; color:#14a800; width:26px; height:26px; font-size:0.8rem;">Up</span>
-          <span>All communication &amp; contracts exclusively via Upwork</span>
-        </div>
+          <span>Message me directly on Upwork</span>
+        </a>
       </div>
     </div>
   </section>
